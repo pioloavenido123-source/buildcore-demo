@@ -7,6 +7,7 @@ dist/
 # playwright smoke artifacts
 test-results/
 playwright-report/
+.playwright-mcp/
 
 # dev-loop runtime state (server log, pid, error mark) — gitignored per contract
 .dev/
@@ -14,6 +15,10 @@ playwright-report/
 # environment / secrets (none are authorized for this project)
 .env
 .env.*
+credentials.json
+credentials.*.json
+*.key
+*.pem
 
 # package manager debug logs
 pnpm-debug.log*
