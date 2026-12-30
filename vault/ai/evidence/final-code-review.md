@@ -29,7 +29,7 @@ Verdict: **CHANGES_REQUIRED** — one mandatory review-checklist compliance gap;
 
 - **[src/pages/EstimatorPage.tsx:111–140; src/pages/ContactPage.tsx:89–145; src/pages/ProjectsPage.tsx:48–78; src/components/ProjectGallery.tsx:30–38; src/components/Header.tsx:23–39] [blocking — checklist only]** Key interactive elements have no `data-testid` attributes anywhere in current source. The universal Build review checklist explicitly requires these for E2E stability. Current accessible-role/label selectors are useful and the inspected tests are meaningful; this is **not evidence that these interactions fail**, nor a security or privacy defect. Minimal correction: add stable identifiers to primary navigation, project filters/search, gallery selection, estimator controls/actions, and contact controls/actions; retain accessible names and existing assertions. Coordinator must route a bounded source follow-up because this dispatch explicitly prohibits source writes.
 
-Fix commits: none.
+Fix commits: `befc8589c2b7fb98630bd68b9b2d289725ca888e` (bounded partial correction; coordinator inspection pending).
 
 ## Architecture and optional notes
 
@@ -73,3 +73,62 @@ Additional read-only searches:
 - Initial/final candidate tree contained unrelated untracked `docs/`; do not accidentally include it in publication without coordinator inspection. No such files were edited or staged here.
 - Preserve the disclosed shared-index evidence commit race; no history rewriting is warranted.
 - Coordinator owns the single checklist correction, its independent diff/checks, remaining visual and cold-start gates, and authorized public push. This review is not publication or whole-project completion approval.
+
+## Bounded fix-in-place follow-up
+
+The coordinator authorized attribute-only edits to five named source files, approximately
+40 changed lines maximum, without changes to behavior, design, public interfaces or tests.
+This is a follow-up to the historical review above, not self-approval of the fix.
+
+**Authoritative requirement:** `/home/cmark/.config/opencode/skills/architect/sdlc.reference[sdlc-orchestrator]/SKILL.md`,
+`Phase 4 — Build` → `Compliance checklist — two layers, both mandatory` →
+`Layer 1 — Universal baseline` → `Test quality`, line 215:
+“`data-testid` attributes present on key interactive elements for E2E stability.”
+
+**Fix base:** `f9e3f03bc9b29da82e23c277ba7fd68eea1286f1`.  
+**Fix commit:** `befc8589c2b7fb98630bd68b9b2d289725ca888e`.
+
+| Source file | Insertions | Deletions |
+| --- | ---: | ---: |
+| `src/components/Header.tsx` | 2 | 0 |
+| `src/components/ProjectGallery.tsx` | 1 | 0 |
+| `src/pages/ProjectsPage.tsx` | 3 | 1 |
+| `src/pages/EstimatorPage.tsx` | 5 | 5 |
+| `src/pages/ContactPage.tsx` | 6 | 6 |
+| Total | 17 | 12 |
+
+Twenty-nine diff lines add seventeen attribute sites, including mapped navigation,
+filters and gallery buttons. No existing selector, handler, accessible name, class,
+input constraint or test was changed. A direct source comparison removed only the
+added attributes and asserted all five files byte-identical to the fix base: PASS.
+The complete scoped source diff was also inspected.
+
+Follow-up verification:
+- `pnpm typecheck`: exit 0, no diagnostics.
+- `pnpm lint`: exit 0, no diagnostics.
+- `pnpm test:unit`: exit 0, 66 pass, 0 fail, 0 skipped, 0 todo; tests unchanged.
+- `git diff --check -- src/components/Header.tsx src/components/ProjectGallery.tsx src/pages/ProjectsPage.tsx src/pages/EstimatorPage.tsx src/pages/ContactPage.tsx`: exit 0.
+- `pnpm dev:status`: exit 0, `http://127.0.0.1:5190/ (pid 338177)`.
+  Existing server retained; no restart/stop. `pnpm dev:errors --mark` and subsequent
+  `pnpm dev:errors`: exit 0, no error lines.
+- Commit hooks independently ran scoped lint and typecheck successfully.
+- No browser, screenshot, cold-start or production-build acceptance performed.
+
+**Remaining checklist blocker:** `src/pages/ContactPage.tsx:139` renders the submit
+action through shared `Button`, whose typed subset renderer in
+`src/components/Button.tsx:87–95` does not forward `data-testid`. Adding an attribute
+at the ContactPage call site alone would silently omit it from the DOM. Changing
+Button is outside the explicitly authorized five-file scope and public-interface
+restriction; replacing it with native markup would violate the attribute-only
+restriction. Neither was done. The coordinator needs to authorize a narrow optional
+test-ID prop/forwarding change in Button and a submit identifier at the existing call
+site, or otherwise resolve the checklist requirement. This is still a checklist-only
+gap, not a demonstrated functional/privacy defect.
+
+Disposition: **CHANGES_REQUIRED**, limited to that remaining submit-control identifier.
+Coordinator must independently inspect `f9e3f03..befc858` and accept or reject the
+reviewer's own partial fix; all existing advisory findings and pending visual/browser
+gates remain unchanged. Only this report is updated outside the five source files.
+Raw evidence logs, unrelated untracked `docs/`, history, infrastructure and credentials
+remain untouched. Graph rebuilding was not run because no graph report exists and
+this exception explicitly restricts writes to the named sources plus this artifact.
