@@ -2,7 +2,7 @@
 
 Reviewer: sdlc-tech-lead  
 Date: 2026-12-30  
-Verdict: **CHANGES_REQUIRED** — one mandatory review-checklist compliance gap; no demonstrated visitor-facing correctness, privacy or secret-exposure blocker found.
+Current disposition: **APPROVED_WITH_NOTES**, subject to coordinator acceptance of the reviewer's fix commits and separate final browser/visual/cold-start gates. No unfixed blocker remains within the reviewed scope. Historical findings and interim dispositions below are retained for audit.
 
 ## Reviewed candidate and scope
 
@@ -132,3 +132,59 @@ gates remain unchanged. Only this report is updated outside the five source file
 Raw evidence logs, unrelated untracked `docs/`, history, infrastructure and credentials
 remain untouched. Graph rebuilding was not run because no graph report exists and
 this exception explicitly restricts writes to the named sources plus this artifact.
+
+## Final bounded correction and disposition
+
+The coordinator subsequently authorized the sole optional `data-testid` Button prop
+and forwarding at the existing three JSX render sites, plus the Contact submit
+identifier. No other props are newly forwarded; semantic attributes, branch logic,
+classes, accessible names, handlers, test files and form behavior are unchanged.
+
+- Final fix base: `c9a663a6c6c00ecba29346391ff41118a35400ab`.
+- Final fix: `5915d89` — `refactor(review): forward optional button test identifier`.
+- Prior fix preserved: `befc8589c2b7fb98630bd68b9b2d289725ca888e`.
+- This step: two source files, 5 insertions + 4 deletions = 9 diff lines.
+- Cumulative bounded source scope relative to `f9e3f03`:
+
+| Source file | Insertions | Deletions |
+| --- | ---: | ---: |
+| `src/components/Button.tsx` | 4 | 3 |
+| `src/components/Header.tsx` | 2 | 0 |
+| `src/components/ProjectGallery.tsx` | 1 | 0 |
+| `src/pages/ProjectsPage.tsx` | 3 | 1 |
+| `src/pages/EstimatorPage.tsx` | 5 | 5 |
+| `src/pages/ContactPage.tsx` | 7 | 7 |
+| Total | 22 | 16 |
+
+**38 cumulative source diff lines**, within the approximately 40-line bound.
+Full final two-file diff inspected: only the optional test-ID property, its three
+render-site attributes and Contact's submit attribute. Separate explicit
+`git commit --only` preserved unrelated work and prior history.
+
+Final checks, all exit 0:
+- `pnpm typecheck`: no diagnostics.
+- `pnpm lint`: no diagnostics.
+- `pnpm test:unit`: unchanged tests, 66 pass, 0 fail/skipped/todo.
+- `git diff --check -- src/components/Button.tsx src/pages/ContactPage.tsx`: clean.
+- Narrow rendered-control check: existing local server, fresh test-owned context,
+  `chromium.launch({ headless: true })` using installed `@playwright/test` 1.61.1;
+  launched with `env -u DISPLAY -u WAYLAND_DISPLAY -u PWDEBUG PLAYWRIGHT_BROWSERS_PATH=/home/cmark/.cache/ms-playwright node --input-type=module`.
+  Direct `/contact` visit, semantic-role lookup of “Preview demo acknowledgement”,
+  visible submit element, `data-testid="contact-submit"`, `type="submit"` and exactly
+  one matching test ID all asserted successfully; zero console/page errors.
+  Test-owned context/browser closed normally; shared server was not restarted.
+- `pnpm dev:errors`: empty, exit 0.
+- Commit hooks: scoped lint and typecheck passed; `git log --oneline -1` verified
+  `5915d89 refactor(review): forward optional button test identifier`.
+
+Original checklist finding: **[fixed across befc858 + 5915d89; coordinator review pending]**.
+Authoritative checklist reference remains the exact path/section/line quoted above.
+No additional checklist scope or genuine implementation blocker was discovered.
+
+Review disposition: **APPROVED_WITH_NOTES** for the originally reviewed implementation
+with these bounded corrections, pending coordinator's independent acceptance of the
+reviewer's own diffs. Earlier optional notes are not new blockers. The narrow DOM
+check is not visual, cold-start, complete journey or final publication acceptance.
+Concurrent navigation-worker changes to RootLayout/RouteTransition and its evidence
+are outside this review and were neither edited nor staged; coordinator must review
+that independent change separately. No whole-project completion or push is claimed.
