@@ -54,7 +54,7 @@ export function HomePage() {
     <>
       {/* 1 — Hero ---------------------------------------------------- */}
       <section className="relative isolate overflow-hidden bg-carbon text-concrete">
-        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-20 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:pb-32 lg:pt-24">
+        <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 px-4 pb-20 pt-12 sm:pb-24 sm:pt-16 lg:grid-cols-12 lg:gap-12 lg:pb-20 lg:pt-12">
           <div className="flex flex-col gap-6 lg:col-span-7">
             <Eyebrow tone="orange">Austin · General Contracting · Demo Brand</Eyebrow>
             <h1 className="font-display text-5xl font-bold leading-[1.04] tracking-[-0.015em] text-concrete sm:text-6xl lg:text-[88px]">
@@ -97,7 +97,7 @@ export function HomePage() {
           <SectionHeading
             eyebrow="Featured work · Sample projects"
             heading="Sample projects, never claimed as real builds."
-            intro="Every card carries the Sample Project label from its data record — the type system would not let an unlabeled project reach the UI, even by mistake. Cover images are illustrative stock photography."
+            intro="Explore three Sample Project briefs, from a quiet residence to an adaptive-reuse loft. Each pairs a fictional design story with illustrative stock photography."
           />
 
           <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,9 +225,9 @@ export function HomePage() {
               An illustrative budget, in under a minute.
             </h2>
             <p className="text-base leading-relaxed text-carbon/75 sm:text-lg">
-              Pick a square-footage, scope and finish level — the estimator returns a placeholder
-              range. It is <strong>illustrative only — not a quote</strong>; the real estimator ships
-              in Stage 4.
+              Explore how square footage, scope and finish level shape a sample budget range.
+              Adjust the inputs and compare the results. Every estimate is{' '}
+              <strong>Illustrative only — not a quote</strong>.
             </p>
             <div>
               <Button to="/estimator" variant="onLight" size="md">
@@ -246,8 +246,7 @@ export function HomePage() {
             Start with a brief.
           </h2>
           <p className="max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-            Tell us the program, the site, the budget. We&apos;ll write back with the next step. (The
-            contact form is wired in Stage 5 — for now, the link opens the route.)
+            Explore the demo enquiry form. Nothing is sent, and no reply will follow.
           </p>
           <div>
             <Button to="/contact" variant="primary" size="lg">

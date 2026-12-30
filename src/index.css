@@ -68,6 +68,24 @@
   }
 }
 
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  padding: 0.75rem 1rem;
+  background: var(--color-concrete);
+  color: var(--color-carbon);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 2px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
 /*
  * ADR-001 (motion): a single site-wide rule — reduced motion disables all
  * non-essential motion. Nothing app-specific needs an exception yet.

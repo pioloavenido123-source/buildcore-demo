@@ -11,9 +11,12 @@ import { Header } from '../components/Header'
 export function RootLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
       <DemoDisclosure />
       <Header />
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1">
         <Outlet />
       </main>
       <Footer />
