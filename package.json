@@ -20,6 +20,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:smoke": "bash scripts/smoke.sh",
+    "test:unit": "node --test tests/unit/estimator.test.mjs",
     "check:adr": "node scripts/ci/check-adr-status.mjs --decisions vault/ai/decisions"
   },
   "dependencies": {
