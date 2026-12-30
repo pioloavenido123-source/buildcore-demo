@@ -1,0 +1,30 @@
+PASS desktop: category/search/empty reset, 3 project links and refreshes, keyboard gallery, next-project state reset, 404, labels, images, overflow
+PASS mobile: category/search/empty reset, 3 project links and refreshes, keyboard gallery, next-project state reset, 404, labels, images, overflow
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   '2026-12-30T14:08:56.556Z mobile at http://127.0.0.1:5190/projects/meridian-warehouse-loft http://127.0.0.1:5190/src/assets/images/section/plaza-shadows.jpg: net::ERR_ABORTED',
++   '2026-12-30T14:08:56.579Z mobile at http://127.0.0.1:5190/projects/meridian-warehouse-loft http://127.0.0.1:5190/src/assets/images/detail/concrete-pillars.jpg: net::ERR_ABORTED',
++   '2026-12-30T14:09:00.026Z mobile at http://127.0.0.1:5190/projects/north-lamar-studio http://127.0.0.1:5190/src/assets/images/section/courtyard-water-feature.jpg: net::ERR_ABORTED'
++ ]
+- []
+
+    at file:///home/cmark/projects/piolo-portfolio/vault/ai/evidence/stage-03/verify-projects.mjs:123:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    '2026-12-30T14:08:56.556Z mobile at http://127.0.0.1:5190/projects/meridian-warehouse-loft http://127.0.0.1:5190/src/assets/images/section/plaza-shadows.jpg: net::ERR_ABORTED',
+    '2026-12-30T14:08:56.579Z mobile at http://127.0.0.1:5190/projects/meridian-warehouse-loft http://127.0.0.1:5190/src/assets/images/detail/concrete-pillars.jpg: net::ERR_ABORTED',
+    '2026-12-30T14:09:00.026Z mobile at http://127.0.0.1:5190/projects/north-lamar-studio http://127.0.0.1:5190/src/assets/images/section/courtyard-water-feature.jpg: net::ERR_ABORTED'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.1

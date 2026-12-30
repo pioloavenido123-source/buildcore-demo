@@ -1,0 +1,4 @@
+
+> buildcore-portfolio-demo@0.1.0 typecheck /home/cmark/projects/piolo-portfolio
+> tsc --noEmit
+

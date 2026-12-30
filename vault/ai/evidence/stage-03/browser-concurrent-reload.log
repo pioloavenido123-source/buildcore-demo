@@ -1,0 +1,40 @@
+PASS desktop: category/search/empty reset, 3 project links and refreshes, keyboard gallery, next-project state reset, 404, labels, images, overflow
+PASS mobile: category/search/empty reset, 3 project links and refreshes, keyboard gallery, next-project state reset, 404, labels, images, overflow
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ [
++   'http://127.0.0.1:5190/src/assets/images/section/plaza-shadows.jpg: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/src/assets/images/detail/concrete-pillars.jpg: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/src/assets/images/detail/interior-fireplace.jpg: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/src/assets/images/detail/doors-concrete.jpg: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/src/assets/images/detail/interior-living-room.jpg: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/node_modules/.pnpm/@fontsource-variable+inter@6.0.1/node_modules/@fontsource-variable/inter/files/inter-extra-wght-normal.woff2: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/src/assets/images/detail/concrete-pillars.jpg: net::ERR_ABORTED',
++   'http://127.0.0.1:5190/src/assets/images/section/plaza-shadows.jpg: net::ERR_ABORTED'
++ ]
+- []
+
+    at file:///home/cmark/projects/piolo-portfolio/vault/ai/evidence/stage-03/verify-projects.mjs:120:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    'http://127.0.0.1:5190/src/assets/images/section/plaza-shadows.jpg: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/src/assets/images/detail/concrete-pillars.jpg: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/src/assets/images/detail/interior-fireplace.jpg: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/src/assets/images/detail/doors-concrete.jpg: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/src/assets/images/detail/interior-living-room.jpg: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/node_modules/.pnpm/@fontsource-variable+inter@6.0.1/node_modules/@fontsource-variable/inter/files/inter-extra-wght-normal.woff2: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/src/assets/images/detail/concrete-pillars.jpg: net::ERR_ABORTED',
+    'http://127.0.0.1:5190/src/assets/images/section/plaza-shadows.jpg: net::ERR_ABORTED'
+  ],
+  expected: [],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.1

@@ -24,7 +24,7 @@ export function ProjectsPage() {
       <section className="mx-auto w-full max-w-6xl px-4 pb-12 pt-14 sm:pb-16 sm:pt-24">
         <Eyebrow>Selected concepts · 01—03</Eyebrow>
         <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-16">
-          <h1 className="font-display text-5xl font-bold leading-[1.04] sm:text-7xl lg:col-span-7 lg:text-[88px]">
+          <h1 className="font-display text-5xl font-bold leading-[1.04] sm:text-7xl lg:col-span-7 lg:text-[72px]">
             Different briefs.
             <br />
             Same discipline.
