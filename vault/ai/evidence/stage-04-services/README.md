@@ -51,8 +51,12 @@ screenshot exposed an offscreen fixed skip-link outside the real viewport.
 - Another worker's smoke lifecycle briefly stopped the shared server during a run
   (`ERR_CONNECTION_REFUSED`). After its server restart, the complete browser run passed.
 - Commit initially encountered another worker's occupied index / active lock.
-  No lock removal, unstaging or unrelated commit occurred. The implementation was
-  committed only after the index was empty.
+  No lock removal or unstaging occurred. The implementation was committed only
+  after the index was empty. A later evidence-commit race occurred: the index
+  listed only services files immediately before `git commit`, but another worker
+  staged estimator evidence during the hook. Commit `59e82f7` therefore includes
+  estimator evidence and its T-06 task record as well as this task's evidence.
+  No shared history was rewritten; coordinator must review the mixed commit.
 - Required graph refresh attempted; unavailable here:
   `ModuleNotFoundError: No module named 'graphify'`. No graph directory exists.
 - This is worker development evidence, not whole-site acceptance. Coordinator
