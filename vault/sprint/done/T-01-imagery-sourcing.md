@@ -3,6 +3,7 @@ id: T-01
 title: Licensed architectural imagery + attribution registry
 stage: 2
 status: backlog
+review_status: approved_with_notes
 ---
 # T-01 — Licensed architectural imagery + attribution registry
 
@@ -32,3 +33,23 @@ Verification (recorded by the Stage-2 worker): JPEG SOI markers confirmed on eve
 Imagery-labeling constraint (coordinator binding, 2026-12-30) satisfied: every photo on the home page is licensed stock photography captioned as such. No caption or alt text claims any building shown was built by Buildcore. Showcase covers carry "illustrative stock cover for a Sample Project record" in their alt text. The hero caption explicitly says "Stock imagery, not a Buildcore build." Sample-project labels are rendered from data (invariant T3, ADR-001).
 
 Commit: `a660635 feat(imagery): stage-2 source 10 licensed architectural photos with per-image attribution registry`
+
+## Delivery reconciliation — candidate b7b4769
+
+All three acceptance bullets are supported: ten locally bundled licensed photos
+and per-image records in `vault/ai/docs/imagery-sources.md`; pre-sized hero,
+showcase and detail assets, responsive rendered containers and below-fold lazy
+loading. Source dimensions/loading are recorded in this Changes section and
+`vault/ai/evidence/stage-02/README.md`; full-route visual image checks are in
+`vault/ai/evidence/final-visual/final-visual-review.md`.
+
+## Review
+Reviewer: sdlc-tech-lead
+Verdict: APPROVED_WITH_NOTES
+
+Delivered feature record moved to done. Historical `status` frontmatter is
+preserved because this review role cannot edit it; coordinator sets `status: done`.
+Final integrated interactions passed; exact committed logs/report:
+`vault/ai/evidence/final-acceptance/README.md` (candidate `b7b4769`).
+Publication remains coordinator-owned/pending. No new verification or license lookup was run here.
+Fix commits: none (documentation reconciliation only).

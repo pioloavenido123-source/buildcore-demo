@@ -3,6 +3,7 @@ id: T-06
 title: Illustrative construction estimator
 stage: 4
 status: review
+review_status: approved_with_notes
 ---
 # T-06 — Illustrative estimator
 
@@ -32,3 +33,25 @@ status: review
 - Shared development server left running. This is worker development evidence;
   coordinator owns independent visual/acceptance review and completion move.
 - Graph rebuild unavailable: `ModuleNotFoundError: No module named 'graphify'`.
+
+## Delivery reconciliation — candidate b7b4769
+
+All four original acceptance bullets are supported:
+`vault/ai/docs/estimator-contract.md` and unchanged 66-test suite define/exercise
+deterministic rounded arithmetic; `vault/ai/evidence/stage-04-estimator/README.md`
+covers inputs/results/errors/reset and disclaimer. Independent implementation
+and desktop/mobile visual reviews are in `vault/ai/evidence/final-code-review.md`
+and `vault/ai/evidence/final-visual/final-visual-review.md`. The field-contrast
+finding was repaired at `b7b4769`, evidence
+`vault/ai/evidence/contrast-repair/README.md`; coordinator reports independent
+visual delta acceptance and clean-checkout 66/66 unit pass.
+
+## Review
+Reviewer: sdlc-tech-lead
+Verdict: APPROVED_WITH_NOTES
+
+Moved to done; coordinator sets preserved historical `status` to `done`.
+Older worker handoff language above is historical. Final clean-checkout interaction
+reruns passed: `vault/ai/evidence/final-acceptance/README.md` (candidate `b7b4769`).
+Publication remains coordinator-owned/pending.
+Fix commits: none (documentation reconciliation only).

@@ -3,6 +3,7 @@ id: T-07
 title: About + Contact (non-sending form)
 stage: 5
 status: review
+review_status: approved_with_notes
 ---
 # T-07 — About + Contact
 
@@ -42,3 +43,26 @@ status: review
   shared server stopping. Final complete runs pass both viewports. Not represented as clean first-run evidence.
 - Independent visual review / final frozen-candidate verification belongs to the coordinator.
 - Graph refresh command was attempted but unavailable: `ModuleNotFoundError: No module named 'graphify'`.
+
+## Delivery reconciliation — candidate b7b4769
+
+Both original acceptance bullets are supported by
+`vault/ai/evidence/stage-05-content/verification.md` (fictional content, actual
+validation/acknowledgement/focus path, zero interaction requests and unchanged
+storage). `vault/ai/evidence/final-code-review.md` independently confirms no
+delivery/persistence integration; `vault/ai/evidence/final-visual/final-visual-review.md`
+covers About and Contact states at both required viewports. Field boundaries
+were repaired in `b7b4769`; evidence
+`vault/ai/evidence/contrast-repair/README.md`, with coordinator-reported independent
+visual delta acceptance. No real personal-data collection is introduced.
+
+## Review
+Reviewer: sdlc-tech-lead
+Verdict: APPROVED_WITH_NOTES
+
+Moved to done; coordinator sets preserved historical `status` to `done`.
+Older pending-review worker language above is historical. Final clean-checkout
+interaction reruns passed: `vault/ai/evidence/final-acceptance/README.md`
+(candidate `b7b4769`), including zero Contact requests/storage changes.
+Publication remains coordinator-owned/pending.
+Fix commits: none (documentation reconciliation only).

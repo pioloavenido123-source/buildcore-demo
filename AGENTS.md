@@ -38,4 +38,4 @@ Project-specific instructions for every agent working in this repository. Global
 - `pnpm lint` — ESLint
 
 ## Stage Status
-Stage 1 (foundation) complete (2026-12-30) — runnable scaffold verified; see `vault/sprint/done/T-00-foundation.md`. Stage 2 (Brand & Home) is next, gated on T-13 (pre-commit hook + smoke test — the two remaining dev-setup-audit gaps). Backlog: `vault/sprint/backlog/`; scope: `SPEC.md § Staged Scope`.
+Public features through Stages 2–5 are implemented at source candidate `b7b4769` (2026-12-30); foundation and T-13 infrastructure checks are complete. Delivered feature records T-01–T-07 and T-09 are in `vault/sprint/done/`; clean-checkout/full interaction acceptance is recorded in `vault/ai/evidence/final-acceptance/README.md`. T-08 retains an unmet full-site fluid-typography criterion. Source publication is separately authorized for the coordinator only and remains pending; no push is claimed here and no deployment/infrastructure work is authorized. Admin, persistent visitor workflows and hosting remain deferred/unimplemented. Current evidence and metadata handoff: `vault/sprint/PLAN.md`.

@@ -7,13 +7,28 @@
 >
 > Deferred, NOT discarded: T-10 (admin CMS — requires a new ADR), T-11 (isolated lead
 > workflows — requires T-10's ADR), T-12 (deployment — blocked on infrastructure approval;
-> no push/remote/deploy is authorized for this project). They stay in `backlog/` with
+> hosting remains unauthorized; source publication alone is separately authorized). They stay in `backlog/` with
 > `status: deferred|blocked` and are not claimed as delivered.
 
 ## Status
 
-Executing — lifecycle run started 2026-12-30. Stage 1 complete at `ead7c2a` (T-00 done).
-T-13 infra gate closed first per foundation handoff; feature waves follow in stage order.
+Public implementation delivered through source candidate `b7b4769` (2026-12-30).
+Foundation and infrastructure records remain done. T-01 through T-07 are moved to
+`done/` with criterion-specific evidence and review references. T-09 is also moved
+to done after committed clean-checkout all-route results. T-08 remains in backlog
+for its explicit full-site fluid `clamp()` typography criterion.
+
+**Verification complete; publication pending:** coordinator-owned full interaction
+reruns passed, recorded in `vault/ai/evidence/final-acceptance/README.md`.
+No push or deployment is claimed. The user separately authorized
+the coordinator to publish source to `pioloavenido123-source/buildcore-demo`;
+this does not authorize hosting or infrastructure changes.
+
+**Metadata handoff:** this tech-lead role may change only `difficulty`, `enriched`
+and `review_status` frontmatter fields. Moved task records therefore preserve their
+historical `status` values; their `review_status: approved_with_notes` and delivery
+sections record the current evidence. Coordinator must set those eight `status`
+fields to `done` under its own authority. No acceptance criteria were rewritten.
 
 ## Wave order & dependencies
 
@@ -59,4 +74,41 @@ T-13 infra gate closed first per foundation handoff; feature waves follow in sta
 
 ## Integration reports
 
-(appended by the orchestrator per wave, below)
+### Candidate b7b4769 — reconciliation, 2026-12-30
+
+Evidence read rather than re-executed by this documentation worker:
+
+- Imagery registry: `vault/ai/docs/imagery-sources.md`; stage records and worker
+  evidence under `vault/ai/evidence/stage-02/`, `stage-03/`,
+  `stage-04-services/`, `stage-04-estimator/`, and `stage-05-content/`.
+- Independent implementation review: `vault/ai/evidence/final-code-review.md`,
+  approved with notes after bounded identifier fixes. Original navigation concern
+  subsequently repaired in `c01ef34`; evidence:
+  `vault/ai/evidence/navigation-repair/README.md` and `results.json`.
+- Independent visual review: 42 captures under `vault/ai/evidence/final-visual/`.
+  Its historical report records the original contrast finding, not automatic
+  acceptance of repairs; `LOCATION.md` resolves its old `docs/ui/` paths.
+  Repair `b7b4769` and 12 field captures/measurements are under
+  `vault/ai/evidence/contrast-repair/`. The coordinator reports independent
+  read-only delta acceptance: boundaries exceed 3:1, no remaining visual blockers.
+- Coordinator reports a frozen-lock clean install in `.dev/verify-b7b4769`
+  followed by typecheck, lint, build, ADR check, estimator unit tests (66/66),
+  and genuinely cold-start smoke (1/1), all exit 0. The clone's retained
+  `test-results/.last-run.json` records `status: passed`. This worker did not
+  rerun these commands, and the smoke alone does not traverse all project slugs
+  or unknown-route recovery. The separate final complete interaction reruns now
+  pass; exact logs and zero exit files are committed in `7dac00f`.
+- Coordinator reports current dev-setup audit: 9 pass, 0 gap. No new dev audit
+  or server/browser activity was performed during record reconciliation.
+
+- Final coordinator acceptance report `234a8d5`:
+  `vault/ai/evidence/final-acceptance/README.md`. All six clean-checkout interaction
+  scripts passed: projects, estimator, services, About/Contact, navigation and
+  contrast (32 states); no browser errors, zero Contact submit requests/storage
+  changes. This worker inspected retained results, not rerun the server/browser.
+
+Counts after reconciliation: **10 done-directory records** (T-00, T-01–T-07,
+T-09, T-13); **4 backlog records** (T-08, deferred T-10/T-11 and blocked hosting
+T-12). Public frontend verification is recorded as passed, but the explicit T-08
+fluid-typography criterion is not waived. Remote publication and its SHA check
+remain coordinator-owned/pending. T-10/T-11/T-12 are unimplemented.

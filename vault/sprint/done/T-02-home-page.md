@@ -3,6 +3,7 @@ id: T-02
 title: Home page — hero, brand typography, composition
 stage: 2
 status: backlog
+review_status: approved_with_notes
 ---
 # T-02 — Home page
 
@@ -54,3 +55,25 @@ Verification (recorded by the Stage-2 worker):
 Commits (T-02 wave):
 - (T-01 imagery was a separate commit `a660635`, see `T-01-imagery-sourcing.md`)
 - (T-02 commit hashes are recorded in the Stage-2 worker's completion report)
+
+## Delivery reconciliation — candidate b7b4769
+
+Composition, bundled Archivo/Inter fonts and persistent fictional chrome are
+supported by the Changes above and `vault/ai/evidence/stage-02/README.md`.
+Homepage corrections: `7a61455`, evidence `vault/ai/evidence/stage-02/REPAIR.md`.
+Desktop/mobile visual review:
+`vault/ai/evidence/final-visual/final-visual-review.md` (Home section).
+Navigation fix `c01ef34` and `vault/ai/evidence/navigation-repair/README.md`
+cover the bottom CTA arrival/Back path; coordinator reports independent acceptance.
+All four original acceptance bullets are supported.
+
+## Review
+Reviewer: sdlc-tech-lead
+Verdict: APPROVED_WITH_NOTES
+
+Moved to done; coordinator must reconcile preserved historical `status` to `done`.
+Optional duplicated cover mapping remains a nonblocking note in
+`vault/ai/evidence/final-code-review.md`. Final integrated interactions passed:
+`vault/ai/evidence/final-acceptance/README.md` (candidate `b7b4769`).
+Publication remains coordinator-owned/pending.
+Fix commits: none (documentation reconciliation only).

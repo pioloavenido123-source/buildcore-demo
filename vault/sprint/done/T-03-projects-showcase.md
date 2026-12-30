@@ -3,6 +3,7 @@ id: T-03
 title: Projects showcase grid — interactive, Sample Project labeled
 stage: 3
 status: ready-for-review
+review_status: approved_with_notes
 ---
 # T-03 — Projects showcase
 
@@ -28,5 +29,24 @@ status: ready-for-review
 - [x] Worker visual inspection of listing, collection, filtered and empty states.
 
 Evidence and exact commands: `vault/ai/evidence/stage-03/verification.md`.
-Independent final visual/architecture acceptance remains coordinator-owned;
-keep this record in backlog until that acceptance is complete.
+The earlier worker handoff awaited independent review. It is now superseded by
+the delivery reconciliation below; historical test/retry evidence is preserved.
+
+## Delivery reconciliation — candidate b7b4769
+
+All three acceptance bullets are supported by
+`vault/ai/evidence/stage-03/verification.md` and the Projects/filter/empty-state
+sections in `vault/ai/evidence/final-visual/final-visual-review.md`.
+Search-field contrast repair is in `vault/ai/evidence/contrast-repair/README.md`;
+coordinator reports independent visual delta acceptance. Implementation review:
+`vault/ai/evidence/final-code-review.md`.
+
+## Review
+Reviewer: sdlc-tech-lead
+Verdict: APPROVED_WITH_NOTES
+
+Moved to done; coordinator sets preserved historical `status` to `done`.
+Final clean-checkout interaction reruns passed:
+`vault/ai/evidence/final-acceptance/README.md` (candidate `b7b4769`).
+Publication remains coordinator-owned/pending.
+Fix commits: none (documentation reconciliation only).
