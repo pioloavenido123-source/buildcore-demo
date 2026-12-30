@@ -38,4 +38,4 @@ Project-specific instructions for every agent working in this repository. Global
 - `pnpm lint` — ESLint
 
 ## Stage Status
-Stage 1 (foundation) is the current stage. Remaining stages live in `vault/sprint/backlog/` and `SPEC.md § Staged Scope`.
+Stage 1 (foundation) complete (2026-12-30) — runnable scaffold verified; see `vault/sprint/done/T-00-foundation.md`. Stage 2 (Brand & Home) is next, gated on T-13 (pre-commit hook + smoke test — the two remaining dev-setup-audit gaps). Backlog: `vault/sprint/backlog/`; scope: `SPEC.md § Staged Scope`.
