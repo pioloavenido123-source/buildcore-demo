@@ -1,0 +1,39 @@
+{
+  "name": "Buildcore Portfolio Demo — Design Tokens",
+  "note": "Single source of truth for values; encoded into Tailwind v4 @theme in src/index.css",
+  "color": {
+    "carbon": { "value": "#171717", "role": "primary dark surface; primary ink on light surfaces" },
+    "carbon-soft": { "value": "#232323", "role": "raised surface on carbon (cards, header)" },
+    "orange": { "value": "#F56322", "role": "accent only: CTAs, key figures, active states" },
+    "concrete": { "value": "#F5F4F0", "role": "light surface" },
+    "concrete-dark": { "value": "#E8E6E0", "role": "hairlines and dividers on concrete" },
+    "ink-muted": { "value": "#9A9A94", "role": "secondary text on carbon" }
+  },
+  "typography": {
+    "direction": "tall architectural grotesque; uppercase eyebrows with generous tracking",
+    "display": { "candidate": "Archivo", "license": "OFL", "sourcing": "@fontsource bundle, decide at Stage 2" },
+    "body": { "candidate": "Inter", "license": "OFL", "sourcing": "@fontsource bundle, decide at Stage 2" },
+    "scalePx": [12, 14, 16, 18, 24, 32, 48, 64, 96]
+  },
+  "spacing": {
+    "base": "4px",
+    "scale": "Tailwind default",
+    "sectionRhythm": "96-160px desktop, 64-96px mobile"
+  },
+  "motion": {
+    "policy": "restrained micro-transitions only",
+    "durationMs": "150-250",
+    "easing": "ease-out",
+    "reducedMotion": "prefers-reduced-motion: reduce disables all non-essential motion",
+    "forbidden": ["parallax", "autoplay video", "scroll-jacking", "entry animations over 400ms"]
+  },
+  "breakpoints": {
+    "verificationViewports": ["390x844", "1440x900"],
+    "tailwind": { "sm": 640, "md": 768, "lg": 1024, "xl": 1280, "2xl": 1536 }
+  },
+  "imagery": {
+    "direction": "architectural photography",
+    "licensing": "licensed stock only, per-image source record in vault/ai/docs/imagery-sources.md",
+    "aiGeneration": "prohibited unless the user explicitly asks"
+  }
+}
