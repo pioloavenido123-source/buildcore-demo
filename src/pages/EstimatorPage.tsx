@@ -7,7 +7,7 @@ const money = (value: number) => new Intl.NumberFormat('en-US', {
   style: 'currency', currency: 'USD', maximumFractionDigits: 0,
 }).format(value)
 const label = (value: string) => value.charAt(0).toUpperCase() + value.slice(1)
-const controlClass = 'mt-3 w-full rounded-none border border-carbon/25 bg-white px-4 py-3.5 text-base text-carbon focus:border-carbon'
+const controlClass = 'mt-3 w-full rounded-none border border-carbon/60 bg-white px-4 py-3.5 text-base text-carbon focus:border-carbon'
 type Estimate = ReturnType<typeof estimateConstruction>
 
 /** The figures and their non-dismissible disclaimer always render together. */

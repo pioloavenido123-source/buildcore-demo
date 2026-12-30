@@ -5,7 +5,7 @@ import { Eyebrow } from '../components/Eyebrow'
 const EMPTY = { name: '', email: '', project: '', brief: '' }
 type Field = keyof typeof EMPTY
 type Errors = Partial<Record<Field, string>>
-const FIELD_CLASS = 'mt-2 block min-h-12 w-full border border-carbon/40 bg-white px-4 py-3 text-base text-carbon placeholder:text-carbon/55 focus-visible:outline-carbon'
+const FIELD_CLASS = 'mt-2 block min-h-12 w-full border border-carbon/60 bg-white px-4 py-3 text-base text-carbon placeholder:text-carbon/55 focus-visible:outline-carbon'
 
 export function ContactPage() {
   const [values, setValues] = useState(EMPTY)

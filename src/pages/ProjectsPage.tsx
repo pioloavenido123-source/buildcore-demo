@@ -76,7 +76,7 @@ export function ProjectsPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Name, place or detail"
-              className="min-h-11 w-full border border-concrete/25 bg-carbon-soft px-3 py-2 text-base text-concrete placeholder:text-ink-muted"
+              className="min-h-11 w-full border border-concrete/60 bg-carbon-soft px-3 py-2 text-base text-concrete placeholder:text-ink-muted"
             />
           </div>
         </div>
