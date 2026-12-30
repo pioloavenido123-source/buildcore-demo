@@ -144,3 +144,34 @@ USD/square-foot assumptions, multipliers, ±15% allowance and excluded costs.
 Blank/invalid form values must display errors and never show NaN, infinity or a
 stale valid result as the current estimate. Verify actual control changes and
 results on desktop (1440×900) and mobile (390×844), including cold start.
+
+## 5. Initial failing verification (2026-12-30)
+
+- Base SHA: `d890bdb86f50f208c626b26dac946c6575826bfd`, branch `main`.
+- Node: `v24.14.1`; no dependencies or shared configuration changed.
+- `node --check tests/unit/estimator.test.mjs`: exit **0**.
+- Independent harness smoke check (not feature acceptance): exit **0**, one
+  passing test verifies assertions work and a deliberately unequal assertion
+  throws `AssertionError`:
+
+  ```sh
+  node --input-type=module -e "import test from 'node:test'; import assert from 'node:assert/strict'; test('built-in harness accepts assertions and detects assertion failures', () => { assert.deepStrictEqual({value: 2}, {value: 2}); assert.throws(() => assert.equal(1, 2), {name: 'AssertionError'}); });"
+  ```
+
+- `node --test tests/unit/estimator.test.mjs`: exit **1**, expected:
+
+  ```text
+  Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/cmark/projects/piolo-portfolio/src/features/estimator.ts' imported from /home/cmark/projects/piolo-portfolio/tests/unit/estimator.test.mjs
+  ```
+
+  The runner reports one failed test file, zero passes: static import fails
+  before the 66 behavior cases register. This proves absent implementation,
+  not 66 independently executed failures. The file contains actual assertions,
+  no snapshots, implementation mocks or placeholder failures.
+
+Risk coverage: deterministic core flow (all nine selection combinations,
+fractional rounding, inclusive bounds, exact metadata and exclusions);
+invalid input and unsupported/inherited-key selections; repeated calls,
+non-mutation and independent results. Auth, API, network and concurrency are
+not applicable to this synchronous pure unit. Browser interaction/disclosure
+acceptance remains explicitly outstanding with the coordinator.
