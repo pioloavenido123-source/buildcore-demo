@@ -58,4 +58,9 @@ not replace, independent source review and the coordinator's real click path.
 
 Publication is authorized to the user's public repository:
 https://github.com/pioloavenido123-source/buildcore-demo
-This record is pre-push acceptance; remote publication is verified separately.
+Initial publication succeeded as authenticated account `pioloavenido123-source`.
+Remote `refs/heads/main` matched local
+`57e12a810fe26d0a873a74fa77586f5fd956c813` after the push.
+This record-only update is pushed afterward and its remote SHA checked again.
+Temporary isolated authentication files are removed after that final check.
+No website deployment occurred.

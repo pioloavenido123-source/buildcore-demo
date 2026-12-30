@@ -18,11 +18,14 @@ Foundation and infrastructure records remain done. T-01 through T-07 are moved t
 to done after committed clean-checkout all-route results. T-08 remains in backlog
 for its explicit full-site fluid `clamp()` typography criterion.
 
-**Verification complete; publication pending:** coordinator-owned full interaction
+**Verification complete; source published:** coordinator-owned full interaction
 reruns passed, recorded in `vault/ai/evidence/final-acceptance/README.md`.
-No push or deployment is claimed. The user separately authorized
-the coordinator to publish source to `pioloavenido123-source/buildcore-demo`;
-this does not authorize hosting or infrastructure changes.
+Coordinator pushed using authenticated account `pioloavenido123-source` and
+verified remote `main` matched local commit
+`57e12a810fe26d0a873a74fa77586f5fd956c813`.
+Repository: https://github.com/pioloavenido123-source/buildcore-demo
+This record-only publication update is pushed afterward and checked again.
+No deployment, hosting or infrastructure change occurred.
 
 **Metadata accepted:** coordinator independently inspected the reconciliation diff
 and set the eight delivered task status fields to `done`. Original acceptance
@@ -110,5 +113,6 @@ Evidence read rather than re-executed by this documentation worker:
 Counts after reconciliation: **10 done-directory records** (T-00, T-01–T-07,
 T-09, T-13); **4 backlog records** (T-08, deferred T-10/T-11 and blocked hosting
 T-12). Public frontend verification is recorded as passed, but the explicit T-08
-fluid-typography criterion is not waived. Remote publication and its SHA check
-remain coordinator-owned/pending. T-10/T-11/T-12 are unimplemented.
+fluid-typography criterion is not waived. Source publication and initial SHA check
+were subsequently completed by the coordinator as recorded above.
+T-10/T-11/T-12 are unimplemented.
