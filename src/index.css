@@ -1,6 +1,15 @@
 @import "tailwindcss";
 
 /*
+ * Stage 2: bundled variable fonts (ADR-001 — no font CDN, no runtime network).
+ * Imported here so Vite inlines the woff2 files into the production bundle.
+ *   - Display: Archivo Variable (OFL-1.1, @fontsource-variable/archivo@6.0.1)
+ *   - Body:    Inter Variable    (OFL-1.1, @fontsource-variable/inter@6.0.1)
+ */
+@import "@fontsource-variable/archivo";
+@import "@fontsource-variable/inter";
+
+/*
  * Design tokens — encoded copy of vault/ai/docs/design-tokens.json.
  * The JSON is the source of truth (ADR-001): change the JSON first, then mirror here.
  */
@@ -12,23 +21,50 @@
   --color-concrete-dark: #e8e6e0; /* hairlines and dividers on concrete */
   --color-ink-muted: #9a9a94; /* secondary text on carbon */
 
-  /* Stage 1 ships a system font stack; @fontsource families arrive in Stage 2 (ADR-001). */
+  /*
+   * Stage 2: variable font families. The display family carries the architectural
+   * grotesque voice; the body family is the workhorse. The system stack remains
+   * in the fallback chain for FOUC safety before the woff2 bytes decode.
+   */
+  --font-display:
+    "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
   --font-sans:
-    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Noto Sans", sans-serif;
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
 }
 
 @layer base {
+  html {
+    background-color: var(--color-carbon);
+  }
   body {
     background-color: var(--color-carbon);
     color: var(--color-concrete);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings inherit the display family site-wide — body uses --font-sans. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-orange);
     outline-offset: 2px;
+  }
+
+  /* Selection honors the brand palette. */
+  ::selection {
+    background-color: var(--color-orange);
+    color: var(--color-carbon);
   }
 }
 

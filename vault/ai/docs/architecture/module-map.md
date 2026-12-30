@@ -1,6 +1,6 @@
 # Module Map — Buildcore Portfolio Demo
 
-> **Living document.** Reflects the tree as verified at commit `84f2c44` on 2026-12-30 — the Stage 1 foundation scaffold (sprint 0) plus the T-13 verification harness. The app source under `src/` is unchanged since Stage 1 closed at `ead7c2a`. Owner: tech-lead. Authority: [ADR-001 — Stage-1 Architecture](../../decisions/adr-001-architecture.md) (status `Accepted`, 2026-12-30).
+> **Living document.** Reflects the tree as verified after the Stage 2 wave (T-01 + T-02) on 2026-12-30. Stage 1 foundation scaffold (sprint 0) plus the T-13 verification harness are unchanged from the previous verified commit (`84f2c44`); Stage 2 added licensed imagery assets, the bundled `@fontsource-variable` font packages, six shared UI components in `src/components/`, and the real `pages/HomePage.tsx` composition. Owner: tech-lead. Authority: [ADR-001 — Stage-1 Architecture](../../decisions/adr-001-architecture.md) (status `Accepted`, 2026-12-30).
 >
 > If this map and ADR-001 disagree, ADR-001 wins and this map is stale: fix the map. Changing a boundary itself requires an ADR-001 amendment, never a silent bypass.
 
@@ -75,16 +75,21 @@ Arrows point **from the importer to the imported module**.
 flowchart TD
     index["index.html"] --> main["src/main.tsx"]
     main --> router["src/App.tsx<br/>route map, the router"]
-    main --> css["src/index.css<br/>@theme tokens"]
+    main --> css["src/index.css<br/>@theme + @fontsource"]
 
     router --> layout["src/layouts/RootLayout.tsx"]
     router --> pages["src/pages/<br/>8 page modules"]
     layout --> chrome["src/components/<br/>DemoDisclosure · Header · Footer"]
     layout == renders the routed page via Outlet and never imports it ==> pages
 
-    pages -->|6 of 8 pages| shared["src/components/PlaceholderPage"]
+    pages -->|6 of 8 pages| placeholder["src/components/PlaceholderPage"]
+    pages -->|HomePage only| homecomps["src/components/<br/>Eyebrow · SectionHeading<br/>Button · ProjectCard<br/>StatBlock · ApproachBlock"]
+    homecomps -->|ProjectCard only| projecttype["Project type from<br/>src/content/projects.ts"]
+    homecomps -->|SectionHeading only| eyebrow["src/components/Eyebrow"]
+    pages -->|HomePage only| assets["src/assets/images/<br/>hero · section"]
     pages -->|ProjectDetailPage only| content["src/content/projects.ts"]
     css --> tw["tailwindcss package"]
+    css --> fontsource["@fontsource-variable/{archivo,inter}"]
 
     pages -. planned in Stage 4 .-> features["src/features/<br/>empty in Stage 1"]
     features -. planned in Stage 4 .-> content
@@ -96,7 +101,7 @@ flowchart TD
 | Thick arrow | Composition without an import: the routed page is placed by react-router's `<Outlet />`, so the layout never imports a page (C1) |
 | Dotted arrow | Permitted by the contract (C3, C4), planned for Stage 4 — nothing in the tree yet |
 
-Not drawn: package imports. `main.tsx` and `App.tsx` use `react-router`; `Header` uses `Link` / `NavLink`; `ProjectDetailPage` uses `useParams`; `NotFoundPage` uses `Link`; `index.css` imports `tailwindcss`.
+Not drawn: package imports. `main.tsx` and `App.tsx` use `react-router`; `Header` uses `Link` / `NavLink`; `ProjectDetailPage` uses `useParams`; `NotFoundPage` uses `Link`; `index.css` imports `tailwindcss` and `@fontsource-variable/*`; `Button` and `ProjectCard` use `Link` (react-router).
 
 ## 4. The tree as it exists now
 
@@ -105,21 +110,29 @@ index.html                      static shell; loads /src/main.tsx
 src/
 ├── main.tsx                    entry: StrictMode → BrowserRouter → App; imports ./index.css
 ├── App.tsx                     route map (the router): 1 layout route wrapping 8 child routes
-├── index.css                   single stylesheet: tailwindcss import, @theme tokens, base, reduced motion
+├── index.css                   single stylesheet: tailwindcss import, @fontsource-variable/archivo+inter, @theme tokens (color, --font-display, --font-sans), base, reduced motion
 ├── vite-env.d.ts               ambient vite/client types
+├── assets/
+│   └── images/                 Stage 2 licensed imagery (T-01) — pre-sized at download time, 10 files in {hero,section,showcase,detail}; see vault/ai/docs/imagery-sources.md for per-image attribution
 ├── layouts/
 │   └── RootLayout.tsx          persistent chrome + <Outlet /> for the routed page
 ├── components/
 │   ├── DemoDisclosure.tsx      transparency invariant T1 — no imports
 │   ├── Footer.tsx              transparency invariant T2 — no imports
 │   ├── Header.tsx              wordmark + nav to 5 existing routes — imports react-router only
-│   └── PlaceholderPage.tsx     shared stage stub — no imports
+│   ├── PlaceholderPage.tsx     shared stage stub — no imports
+│   ├── Eyebrow.tsx             Stage 2 — uppercase tracking label, three tones (orange/ink/muted) — no imports
+│   ├── SectionHeading.tsx      Stage 2 — eyebrow + h2 + intro with surface-driven color tokens — imports Eyebrow only
+│   ├── Button.tsx              Stage 2 — primary/ghost/onLight/link variants, two render modes (Link/a/button) — imports Link (react-router)
+│   ├── ProjectCard.tsx         Stage 2 — sample-project tile rendering Project from data; sample label drawn from record (invariant T3) — imports Project type, Eyebrow, Link (react-router)
+│   ├── StatBlock.tsx           Stage 2 — display-family figure + uppercase label, used in "By the numbers" — no imports
+│   └── ApproachBlock.tsx       Stage 2 — numbered "How we work" item with title + body — no imports
 ├── content/
 │   └── projects.ts             SampleLabel type, Project type, PROJECTS (1 seed record) — no imports
 ├── features/
 │   └── .gitkeep                marker only — no module until Stage 4
 └── pages/                      8 modules, one per route (§6)
-    ├── HomePage.tsx             no imports
+    ├── HomePage.tsx             Stage 2 — full hero + 6 sections composed per design-foundation § Stage-2 home-page composition; imports Link (react-router), assets/images/{hero,section}, components/{ApproachBlock,Button,Eyebrow,ProjectCard,SectionHeading,StatBlock}, content/projects
     ├── ProjectsPage.tsx         imports PlaceholderPage
     ├── ProjectDetailPage.tsx    imports useParams, PROJECTS, PlaceholderPage
     ├── ServicesPage.tsx         imports PlaceholderPage
@@ -131,7 +144,7 @@ src/
 tests/smoke/cold-start.spec.ts   browser smoke test (T-13) — imports only @playwright/test; outside the app bundle
 ```
 
-18 source files plus `.gitkeep` under `src/`. Every page module is imported by exactly one file: `src/App.tsx`.
+24 source files plus `.gitkeep` under `src/`. Every page module is imported by exactly one file: `src/App.tsx`.
 
 ## 5. Module tables
 
@@ -149,7 +162,7 @@ Columns: path · purpose · may import · must not import · owning stage. Rule 
 
 ### 5.2 Components — `src/components/` (shared UI, imported by pages per C3)
 
-ADR-001 states no import allowance of its own for components (§2, "silent"). Observed: none of the four imports anything app-internal.
+ADR-001 states no import allowance of its own for components (§2, "silent"). Observed: none of the ten imports anything beyond the explicit allowances below.
 
 | Path | Purpose | May import | Must not import | Owning stage |
 |------|---------|------------|-----------------|--------------|
@@ -157,6 +170,12 @@ ADR-001 states no import allowance of its own for components (§2, "silent"). Ob
 | `components/Header.tsx` | Wordmark link to `/` plus `NAV_ITEMS` (`NavLink`): Projects, Services, Estimator, About, Contact — every target is an existing route | Observed: `Link`, `NavLink` from `react-router`; nothing app-internal | Pages (C1) | 1. Mobile menu behaviour is Stage 5 polish (design foundation, Persistent Chrome) |
 | `components/Footer.tsx` | Fictional-company notice, sample-project / illustrative labelling notes, fictional contact details — invariant T2 | Observed: nothing app-internal | Pages (C1) | 1 |
 | `components/PlaceholderPage.tsx` | Shared stub for routed placeholders; props `title`, `stage`, `note?`; its copy names the owning stage | Observed: nothing app-internal | Pages (C1) | 1. Each owning stage removes its usages; delete the component once no placeholder remains |
+| `components/Eyebrow.tsx` | Uppercase, tightly-tracked label that introduces a section, component or value. Three tones (`orange` / `ink` / `muted`) pair to the surface; rendered via `<Eyebrow tone="…">…</Eyebrow>` | Observed: nothing app-internal | Pages (C1) | 2 — T-02 |
+| `components/SectionHeading.tsx` | The standard "eyebrow + headline + intro" trio for a section. Surface-driven color tokens (`carbon` / `concrete`); defaults to `<h2>` | `../components/Eyebrow`; nothing else app-internal | Pages (C1) | 2 — T-02 |
+| `components/Button.tsx` | CTA component with four variants (`primary` / `ghost` / `onLight` / `link`), two sizes, and three render modes (`<Link to>` / `<a href>` / `<button>`). Picks the right tag from the props passed | `Link` from `react-router`; nothing else app-internal | Pages (C1) | 2 — T-02 |
+| `components/ProjectCard.tsx` | Sample-project tile for the home "Featured work" section and the Stage-3 projects grid. Renders `sampleLabel` **from data** (invariant T3) — an unlabeled record fails `pnpm typecheck` | `Project` type from `../content/projects`; `../components/Eyebrow`; `Link` from `react-router`. Nothing else app-internal | Pages (C1) | 2 — T-02 (home). Stage 3 expands the showcase grid with the same component |
+| `components/StatBlock.tsx` | One of the home-page "By the numbers" stats: display-family figure + uppercase label + optional detail line | Observed: nothing app-internal | Pages (C1) | 2 — T-02 |
+| `components/ApproachBlock.tsx` | A single numbered "How we work" item: index in orange + title + body, used in the home-page Approach section | Observed: nothing app-internal | Pages (C1) | 2 — T-02 |
 
 ### 5.3 Pages — `src/pages/` (one module per route)
 
@@ -164,7 +183,7 @@ All eight share one row of rights: **may import** components, features and conte
 
 | Path | Purpose | Imports today | Owning stage |
 |------|---------|---------------|--------------|
-| `pages/HomePage.tsx` | `/` home shell — hero and sections are Stage 2 | nothing | 2 — T-02 |
+| `pages/HomePage.tsx` | `/` real home page — hero + 6 sections composed per `design-foundation.md` § Stage-2 home-page composition (alternating carbon/concrete surface rhythm). The single `Featured work` card is `ProjectCard` rendering the seed record from `PROJECTS` with the sample label drawn from data (invariant T3). Hero imagery is brand-voice architectural photography and is captioned as such — never presented as a Buildcore build | `Link` (react-router); three images from `../assets/images/{hero,section}/`; `../components/{ApproachBlock, Button, Eyebrow, ProjectCard, SectionHeading, StatBlock}`; `../content/projects` | 2 — T-02 |
 | `pages/ProjectsPage.tsx` | `/projects` placeholder — showcase grid is Stage 3 | `../components/PlaceholderPage` | 3 — T-03 |
 | `pages/ProjectDetailPage.tsx` | `/projects/:id` placeholder. Reads `:id` with `useParams`, finds the record in `PROJECTS`, renders `title`, `summary` and `sampleLabel` **from data**; an unknown id renders the shared placeholder | `useParams` (react-router), `../content/projects`, `../components/PlaceholderPage` | 3 — T-04 |
 | `pages/ServicesPage.tsx` | `/services` placeholder — fictional service descriptions are Stage 4 | `../components/PlaceholderPage` | 4 — T-05 |
@@ -181,7 +200,7 @@ Replacing a placeholder means rewriting that page module in place and removing i
 |------|---------|------------|-----------------|--------------|
 | `content/projects.ts` | Typed demo data and the transparency type (T3): `type SampleLabel = 'Sample Project'`; `interface Project { id, title, sampleLabel: SampleLabel, summary }`; `PROJECTS: Project[]` with one seed record | **Nothing app-internal** (C5) — plain typed data. Observed: zero imports of any kind | Everything app-internal (C5) | 1 — seed. Stage 3 extends the records (T-03, T-04) |
 | `features/` | Pure-logic home (D2). **Empty**: `.gitkeep` only; no module exists | Content **types** only (C4) | The DOM; `react-router`; components; any other app-internal module (C4) | 4 — T-06, the estimator's pure functions |
-| `index.css` | Single stylesheet, imported once by `src/main.tsx`: `@import "tailwindcss"`; `@theme` tokens (encoded copy of `design-tokens.json` — change the JSON first, then CSS); base layer; site-wide `prefers-reduced-motion` rule | `tailwindcss` package CSS | A font CDN or runtime network fonts; a JavaScript animation library (ADR-001, Inline decisions) | 1. Stage 2 sets `--font-sans` to the bundled `@fontsource` families |
+| `index.css` | Single stylesheet, imported once by `src/main.tsx`: `@import "tailwindcss"`; `@import "@fontsource-variable/archivo"` and `@import "@fontsource-variable/inter"` (both OFL-1.1, bundled — ADR-001: no font CDN, no runtime network); `@theme` tokens (encoded copy of `design-tokens.json` — change the JSON first, then CSS), including `--font-display` (Archivo Variable) and `--font-sans` (Inter Variable); base layer (body, headings, selection, `:focus-visible`); site-wide `prefers-reduced-motion` rule | `tailwindcss` package CSS; `@fontsource-variable/*` package CSS | A font CDN or runtime network fonts; a JavaScript animation library (ADR-001, Inline decisions) | 1. Stage 2 adds both `@fontsource` imports and both font-family `--font-*` vars |
 
 ### 5.5 Verification harness — outside the app bundle
 
@@ -197,7 +216,7 @@ All eight routes are children of the one layout route, so every route — `*` in
 
 | Route | Page module | State today | Built in |
 |-------|-------------|-------------|----------|
-| `/` (index) | `HomePage` | home shell | Stage 2 |
+| `/` (index) | `HomePage` | **real (Stage 2)** — 7-section composition per `design-foundation.md` § Stage-2 home-page composition | Stage 2 — T-02 |
 | `/projects` | `ProjectsPage` | placeholder | Stage 3 |
 | `/projects/:id` | `ProjectDetailPage` | placeholder; record lookup with the sample label rendered from data; unknown id renders the placeholder | Stage 3 |
 | `/services` | `ServicesPage` | placeholder | Stage 4 |
@@ -228,7 +247,8 @@ Planned entries name what a stage adds and where it touches the map. Nothing her
 
 | Stage | Planned addition | How it touches the map | Source |
 |-------|------------------|------------------------|--------|
-| 2 — Brand & Home | Bundled licensed imagery with per-image source records in `vault/ai/docs/imagery-sources.md`; `@fontsource` font packages (open-licence, bundled locally) | Assets and dependencies, not new app-internal modules. Image files are pre-sized and committed — nothing optimizes them at build time. The asset directory was not chosen in Stage 1. `--font-sans` in `index.css` changes JSON-first. No boundary change | ADR-001 (Staged Evolution, Inline decisions, Consequences); T-01, T-02 |
+| 2 — Brand & Home | **Done (this wave).** 10 licensed architectural photos in `src/assets/images/{hero,section,showcase,detail}/`, attribution in `vault/ai/docs/imagery-sources.md`; `@fontsource-variable/archivo` and `@fontsource-variable/inter` (OFL-1.1, bundled locally); six new shared components (`Eyebrow`, `SectionHeading`, `Button`, `ProjectCard`, `StatBlock`, `ApproachBlock`); real `pages/HomePage.tsx` (7-section composition). Hero imagery is captioned as stock photography, never as a Buildcore build | Assets and dependencies, no new app-internal page imports. Image files are pre-sized at download time (Unsplash CDN `?w=…&h=…&q=…&fm=jpg`); no build-time optimizer. Both `--font-display` and `--font-sans` set in `index.css`, JSON first. No boundary change — components import components/types/Eyebrow/Link only; HomePage imports components, content and assets | ADR-001 (Staged Evolution, Inline decisions, Consequences); T-01, T-02 |
+| 3 — Projects | Extended project records in `content/projects.ts` | Content data grows behind the same type and seam; the sample-label invariant (T3) is exercised by cards and detail pages | ADR-001; T-03, T-04 |
 | 3 — Projects | Extended project records in `content/projects.ts` | Content data grows behind the same type and seam; the sample-label invariant (T3) is exercised by cards and detail pages | ADR-001; T-03, T-04 |
 | 4 — Estimator & Services | Estimator pure functions in `features/`; illustrative estimator coefficients and service data as typed data in `content/` (the sprint plan names `src/content/services.ts`); the first unit tests — estimator specs under `tests/unit/`, run by a planned `test:unit` script | First modules under C4. No unit-test runner is installed — `@playwright/test` serves only the browser smoke — so Stage 4 chooses one | ADR-001; T-05, T-06; PLAN.md (wave 3, TDD decisions) |
 | 5 — Content & Polish | About and Contact built out (non-sending form); responsive, motion and accessibility polish; content completion | Page implementations replaced in place; the last placeholders removed. No boundary change | ADR-001; T-07, T-08, T-09 |
@@ -244,7 +264,7 @@ Until the backend ADR exists there is no server code, no mock server and no brow
 - **Pre-commit gate** (`lefthook.yml`, T-13): ESLint on staged JS/TS files, then `pnpm typecheck`. It is the commit-time check, not a boundary check.
 - **Route-level verification**: each stage's desktop and mobile screenshots per route (`AGENTS.md`, UI Verification Policy; PLAN.md, per-task verification contract).
 
-Smoke checks to re-verify this map against the tree, run from the repository root. Expected results are as of commit `84f2c44`; these cover static `import` statements only.
+Smoke checks to re-verify this map against the tree, run from the repository root. Expected results are as after the Stage 2 wave (T-01 + T-02); these cover static `import` statements only.
 
 ```bash
 # C1 — a page module is imported from its pages/ path only by the route map: expect 8 lines, all in src/App.tsx

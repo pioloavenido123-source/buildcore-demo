@@ -21,15 +21,44 @@ export interface Project {
   sampleLabel: SampleLabel
   /** One-line fictional description (Stage 3 replaces with full records). */
   summary: string
+  /** Fictional location (city, state). Demo material only. */
+  location: string
+  /** Fictional build year for the sample record. */
+  year: string
 }
 
-/** Stage-1 seed: exactly ONE sample record (the detail-page stub exercises it). */
+/**
+ * Stage-2 seed: three sample records so the home page's "Featured work"
+ * section reads as a real showcase preview (Stage 3 expands the list).
+ * Every record is fictional demo material — the summaries say so explicitly,
+ * and the type system enforces the "Sample Project" label.
+ */
 export const PROJECTS: Project[] = [
   {
     id: 'cedar-ridge-residence',
     title: 'Cedar Ridge Residence',
     sampleLabel: 'Sample Project',
+    location: 'Austin, TX',
+    year: '2024',
     summary:
-      'A fictional Austin hillside custom build, kept as demo material for developing the project template. This record is sample content, not a real or offered build.',
+      'A fictional Austin hillside custom build, kept as sample content for developing the project template. Not a real or offered build.',
+  },
+  {
+    id: 'meridian-warehouse-loft',
+    title: 'Meridian Warehouse Loft',
+    sampleLabel: 'Sample Project',
+    location: 'East Austin',
+    year: '2023',
+    summary:
+      'A fictional adaptive-reuse loft conversion. Sample content — not a real or offered build; used here to populate the showcase template.',
+  },
+  {
+    id: 'north-lamar-studio',
+    title: 'North Lamar Studio',
+    sampleLabel: 'Sample Project',
+    location: 'North Lamar, Austin',
+    year: '2025',
+    summary:
+      'A fictional mixed-use live/work studio. Sample content for the showcase template; not a real or offered build, and no Buildcore project exists at this address.',
   },
 ]

@@ -22,8 +22,8 @@ Contrast floor: body text = carbon-on-concrete or concrete-on-carbon (both ≥ 1
 
 ## Typography
 
-- Direction: tall architectural grotesque. Display headings bold with tight leading; eyebrow/label text uppercase with generous letter-spacing.
-- Families (Stage-2 decision, open-license, bundled via `@fontsource` so the demo runs offline): display — **Archivo** (candidate); body — **Inter** (candidate).
+- Direction: tall architectural grotesque. Display headings bold with tight leading; eyebrow/label text uppercase with generous letter-spacing; numerals on stat blocks set in display family for editorial weight.
+- Families (Stage-2 decision, open-license, bundled via `@fontsource` so the demo runs offline — ADR-001: no font CDN, no runtime network): display — **Archivo Variable** (`@fontsource-variable/archivo@6.0.1`, OFL-1.1); body — **Inter Variable** (`@fontsource-variable/inter@6.0.1`, OFL-1.1). Both variable fonts — `wght` axis is sufficient for the demo's needs (no `wdth` axis is called for yet; tracked in tokens for future stages).
 - Scale: 12 / 14 / 16 / 18 / 24 / 32 / 48 / 64 / 96 px; fluid `clamp()` sizing lands with Stage-5 polish.
 
 ## Motion
@@ -56,6 +56,27 @@ Contrast floor: body text = carbon-on-concrete or concrete-on-carbon (both ≥ 1
 - `DemoDisclosure` (banner) · `Header` · `Footer` — transparency chrome
 - `HomePage` (placeholder shell) · `PlaceholderPage` (routed stubs) · `NotFoundPage`
 - Stage 2+ adds: hero, section shells, showcase card, estimator controls, form shells — designed against these tokens, recorded here when added.
+
+## Stage-2 home-page composition (T-02)
+
+The home page composes seven sections in alternating surface rhythm
+(carbon / carbon / concrete / carbon / concrete / concrete / carbon). No
+two adjacent sections share a surface; concrete sections let carbon
+sections breathe.
+
+| # | Section | Surface | Eyebrow | Headline | Notes |
+|---|---------|---------|---------|----------|-------|
+| 1 | Hero | carbon + full-bleed photo | "Austin · general contracting · demo brand" | "Premium buildings, sourced and built with intent." | Image: `hero/exterior-bmw-museum.jpg`. Two CTAs — primary orange "View projects", secondary ghost "Try the estimator". |
+| 2 | Featured work | carbon | "Featured work · sample projects" | "Sample projects, never claimed as real builds." | Three sample-project cards (Stage 3 expands to the full grid). Each card renders `Sample Project` from data. |
+| 3 | Numbers | concrete | "By the numbers · illustrative" | "Two decades on the tools. Twelve crafts in-house." | Four stat blocks. Every figure is illustrative; the section eyebrow says so. |
+| 4 | Approach | carbon | "How we work" | "Design discipline, on the build site." | Three numbered items (Brief / Trade / Hand-over). |
+| 5 | Services teaser | carbon + photo | "What we do" | "From ground-break to punch-list." | Imagery-led two-column. Link to `/services`. |
+| 6 | Estimator teaser | concrete + photo | "Estimator" | "An illustrative budget, in under a minute." | "Illustrative only — not a quote" rendered next to the headline (estimator transparency rule, ADR-001). |
+| 7 | Final CTA | carbon | "Get in touch" | "Start with a brief." | Single primary CTA → `/contact`. |
+
+Persistent chrome (`DemoDisclosure` · `Header` · `Footer`) is mounted by
+the root layout and renders above and below the home composition; it is not
+redrawn by the home page.
 
 ## Accessibility Floor
 
