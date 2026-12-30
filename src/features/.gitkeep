@@ -1,0 +1,3 @@
+# Marker only. `src/features/` holds pure logic (no DOM, router or component
+# imports — features may depend on content types only, per ADR-001). The first
+# real module lands in Stage 4 with the estimator's pure functions.

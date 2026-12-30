@@ -1,0 +1,25 @@
+import js from '@eslint/js'
+import reactHooks from 'eslint-plugin-react-hooks'
+import reactRefresh from 'eslint-plugin-react-refresh'
+import tseslint from 'typescript-eslint'
+import { globalIgnores } from 'eslint/config'
+
+// ESLint 10 flat config, single TS config block (js recommended + typescript-eslint
+// recommended + react-hooks + react-refresh/vite). The hooks plugin's flat
+// recommended preset sets rules-of-hooks=error and exhaustive-deps=warn.
+export default tseslint.config([
+  globalIgnores(['dist', 'node_modules']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      js.configs.recommended,
+      tseslint.configs.recommended,
+      reactHooks.configs.flat.recommended,
+      reactRefresh.configs.vite,
+    ],
+    languageOptions: {
+      ecmaVersion: 2026,
+      sourceType: 'module',
+    },
+  },
+])

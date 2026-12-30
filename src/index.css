@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — encoded copy of vault/ai/docs/design-tokens.json.
+ * The JSON is the source of truth (ADR-001): change the JSON first, then mirror here.
+ */
+@theme {
+  --color-carbon: #171717; /* primary dark surface; primary ink on light surfaces */
+  --color-carbon-soft: #232323; /* raised surface on carbon (cards, header) */
+  --color-orange: #f56322; /* accent only: CTAs, key figures, active states */
+  --color-concrete: #f5f4f0; /* light surface */
+  --color-concrete-dark: #e8e6e0; /* hairlines and dividers on concrete */
+  --color-ink-muted: #9a9a94; /* secondary text on carbon */
+
+  /* Stage 1 ships a system font stack; @fontsource families arrive in Stage 2 (ADR-001). */
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Noto Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-carbon);
+    color: var(--color-concrete);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * ADR-001 (motion): a single site-wide rule — reduced motion disables all
+ * non-essential motion. Nothing app-specific needs an exception yet.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
