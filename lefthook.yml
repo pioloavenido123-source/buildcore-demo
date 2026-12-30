@@ -1,0 +1,10 @@
+# Pre-commit gate (T-13 — dev-setup-audit `hooks` check).
+# Fleet rule: staged-file lint + project typecheck at commit time — never full suites.
+# Stage 4 extends this with `test:unit` when the estimator introduces unit tests.
+pre-commit:
+  commands:
+    lint:
+      glob: "*.{js,mjs,cjs,ts,tsx}"
+      run: pnpm exec eslint {staged_files}
+    typecheck:
+      run: pnpm typecheck
