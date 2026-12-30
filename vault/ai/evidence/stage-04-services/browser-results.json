@@ -1,0 +1,66 @@
+[
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "links": [
+      {
+        "name": "Explore an illustrative budget",
+        "href": "/estimator"
+      },
+      {
+        "name": "Find your scope ↓",
+        "href": "#service-scopes"
+      },
+      {
+        "name": "Explore sample projects",
+        "href": "/projects"
+      },
+      {
+        "name": "Try the estimator",
+        "href": "/estimator"
+      },
+      {
+        "name": "Explore the demo enquiry",
+        "href": "/contact"
+      }
+    ],
+    "errors": [],
+    "overflow": false,
+    "imagesLoaded": true,
+    "keyboardFAQs": 4
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "links": [
+      {
+        "name": "Explore an illustrative budget",
+        "href": "/estimator"
+      },
+      {
+        "name": "Find your scope ↓",
+        "href": "#service-scopes"
+      },
+      {
+        "name": "Explore sample projects",
+        "href": "/projects"
+      },
+      {
+        "name": "Try the estimator",
+        "href": "/estimator"
+      },
+      {
+        "name": "Explore the demo enquiry",
+        "href": "/contact"
+      }
+    ],
+    "errors": [],
+    "overflow": false,
+    "imagesLoaded": true,
+    "keyboardFAQs": 4
+  }
+]

@@ -1,0 +1,59 @@
+{
+  "headless": true,
+  "display": null,
+  "wayland": null,
+  "freshContexts": 2,
+  "scenarios": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "passed": [
+        "fresh direct-route defaults",
+        "default calculation",
+        "changed inputs clear stale result",
+        "commercial signature calculation",
+        "blank/invalid area errors and focus",
+        "reset defaults and clears result/errors",
+        "fractional area exact rounding",
+        "keyboard submit and tab order",
+        "no overflow or storage",
+        "no NaN/Infinity"
+      ],
+      "dimensions": {
+        "viewport": 1440,
+        "document": 1440,
+        "storage": {
+          "local": 0,
+          "session": 0
+        }
+      }
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "passed": [
+        "fresh direct-route defaults",
+        "default calculation",
+        "changed inputs clear stale result",
+        "commercial signature calculation",
+        "blank/invalid area errors and focus",
+        "reset defaults and clears result/errors",
+        "fractional area exact rounding",
+        "keyboard submit and tab order",
+        "no overflow or storage",
+        "no NaN/Infinity"
+      ],
+      "dimensions": {
+        "viewport": 390,
+        "document": 390,
+        "storage": {
+          "local": 0,
+          "session": 0
+        }
+      }
+    }
+  ],
+  "browserErrors": []
+}
