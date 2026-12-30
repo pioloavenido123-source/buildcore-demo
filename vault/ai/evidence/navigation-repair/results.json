@@ -1,0 +1,218 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "reducedMotion": "no-preference",
+    "initialFocus": "BODY",
+    "homeBefore": {
+      "path": "/",
+      "scrollY": 4309,
+      "rootY": -4309,
+      "mainY": -4212,
+      "headingY": -4124,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "homeContact": {
+      "path": "/contact",
+      "scrollY": 0,
+      "rootY": 0,
+      "mainY": 97,
+      "headingY": 233,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "homeBack": {
+      "path": "/",
+      "scrollY": 4309,
+      "rootY": -4309,
+      "mainY": -4212,
+      "headingY": -4124,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "contactForward": {
+      "path": "/contact",
+      "scrollY": 0,
+      "rootY": 0,
+      "mainY": 97,
+      "headingY": 233,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "anchor": {
+      "path": "/services#service-scopes",
+      "scrollY": 1108,
+      "rootY": -1108,
+      "mainY": -1011,
+      "headingY": -875,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "anchorForward": {
+      "path": "/services#service-scopes",
+      "scrollY": 1108,
+      "rootY": -1108,
+      "mainY": -1011,
+      "headingY": -875,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "serviceBefore": {
+      "path": "/services#service-scopes",
+      "scrollY": 3438,
+      "rootY": -3438,
+      "mainY": -3341,
+      "headingY": -3205,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "serviceContact": {
+      "path": "/contact",
+      "scrollY": 0,
+      "rootY": 0,
+      "mainY": 97,
+      "headingY": 233,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "serviceBack": {
+      "path": "/services#service-scopes",
+      "scrollY": 3438,
+      "rootY": -3438,
+      "mainY": -3341,
+      "headingY": -3205,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "skip": {
+      "path": "/#main-content",
+      "scrollY": 97,
+      "rootY": -97,
+      "mainY": 0,
+      "headingY": 88,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "errors": [],
+    "screenshots": [
+      {
+        "path": "/home/cmark/projects/piolo-portfolio/vault/ai/evidence/navigation-repair/desktop-home-to-contact.png",
+        "bytes": 95187
+      },
+      {
+        "path": "/home/cmark/projects/piolo-portfolio/vault/ai/evidence/navigation-repair/desktop-services-to-contact.png",
+        "bytes": 95719
+      }
+    ]
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "reducedMotion": "reduce",
+    "initialFocus": "BODY",
+    "homeBefore": {
+      "path": "/",
+      "scrollY": 6466,
+      "rootY": -6466,
+      "mainY": -6301,
+      "headingY": -6197,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "homeContact": {
+      "path": "/contact",
+      "scrollY": 0,
+      "rootY": 0,
+      "mainY": 165,
+      "headingY": 269,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "homeBack": {
+      "path": "/",
+      "scrollY": 6466,
+      "rootY": -6466,
+      "mainY": -6301,
+      "headingY": -6197,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "contactForward": {
+      "path": "/contact",
+      "scrollY": 0,
+      "rootY": 0,
+      "mainY": 165,
+      "headingY": 269,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "anchor": {
+      "path": "/services#service-scopes",
+      "scrollY": 1144,
+      "rootY": -1144,
+      "mainY": -979,
+      "headingY": -883,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "anchorForward": {
+      "path": "/services#service-scopes",
+      "scrollY": 1144,
+      "rootY": -1144,
+      "mainY": -979,
+      "headingY": -883,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "serviceBefore": {
+      "path": "/services#service-scopes",
+      "scrollY": 5203,
+      "rootY": -5203,
+      "mainY": -5038,
+      "headingY": -4942,
+      "focus": "BODY",
+      "overflow": false
+    },
+    "serviceContact": {
+      "path": "/contact",
+      "scrollY": 0,
+      "rootY": 0,
+      "mainY": 165,
+      "headingY": 269,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "serviceBack": {
+      "path": "/services#service-scopes",
+      "scrollY": 5203,
+      "rootY": -5203,
+      "mainY": -5038,
+      "headingY": -4942,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "skip": {
+      "path": "/#main-content",
+      "scrollY": 165,
+      "rootY": -165,
+      "mainY": 0,
+      "headingY": 104,
+      "focus": "main-content",
+      "overflow": false
+    },
+    "errors": [],
+    "screenshots": [
+      {
+        "path": "/home/cmark/projects/piolo-portfolio/vault/ai/evidence/navigation-repair/mobile-home-to-contact.png",
+        "bytes": 51745
+      },
+      {
+        "path": "/home/cmark/projects/piolo-portfolio/vault/ai/evidence/navigation-repair/mobile-services-to-contact.png",
+        "bytes": 51745
+      }
+    ]
+  }
+]

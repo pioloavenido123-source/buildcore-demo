@@ -2,6 +2,7 @@ import { Outlet } from 'react-router'
 import { DemoDisclosure } from '../components/DemoDisclosure'
 import { Footer } from '../components/Footer'
 import { Header } from '../components/Header'
+import { RouteTransition } from '../components/RouteTransition'
 
 /**
  * Persistent chrome — ADR-001 transparency invariants rendered here, OUTSIDE the
@@ -11,6 +12,7 @@ import { Header } from '../components/Header'
 export function RootLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
+      <RouteTransition />
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
