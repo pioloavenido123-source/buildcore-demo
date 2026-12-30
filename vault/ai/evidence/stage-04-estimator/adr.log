@@ -1,0 +1,5 @@
+
+> buildcore-portfolio-demo@0.1.0 check:adr /home/cmark/projects/piolo-portfolio
+> node scripts/ci/check-adr-status.mjs --decisions vault/ai/decisions
+
+1 ADRs checked, 0 violations
