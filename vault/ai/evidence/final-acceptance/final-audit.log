@@ -1,0 +1,11 @@
+PASS  lsp            opencode.json enables LSP
+PASS  lsp-ts-root    typescript resolves from repo root
+PASS  lint           real linter configured (1 config file(s))
+PASS  hooks          lefthook.yml installed
+PASS  dev-loop       dev:up|status|logs|errors|down present
+PASS  dev-log-ignored .dev/ is git-ignored
+PASS  e2e-smoke      playwright config + test:smoke script
+PASS  root-junk      repo root clean
+PASS  worktree-claygo no removable linked worktrees
+
+piolo-portfolio: 9 pass, 0 gap, 0 waived

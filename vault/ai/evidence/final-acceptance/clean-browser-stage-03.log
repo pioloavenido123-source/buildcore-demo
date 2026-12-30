@@ -1,0 +1,3 @@
+PASS desktop: category/search/empty reset, 3 project links and refreshes, keyboard gallery, next-project state reset, 404, labels, images, overflow
+PASS mobile: category/search/empty reset, 3 project links and refreshes, keyboard gallery, next-project state reset, 404, labels, images, overflow
+PASS: zero console errors, page errors or failed requests

@@ -1,0 +1,5 @@
+
+> buildcore-portfolio-demo@0.1.0 lint /home/cmark/projects/piolo-portfolio/.dev/verify-b7b4769
+> eslint .
+
+[test-run] buildcore-clean-lint · L3 · pass · 13.8s

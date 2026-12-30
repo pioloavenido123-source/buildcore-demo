@@ -1,0 +1,5 @@
+
+> buildcore-portfolio-demo@0.1.0 typecheck /home/cmark/projects/piolo-portfolio/.dev/verify-b7b4769
+> tsc --noEmit
+
+[test-run] buildcore-clean-typecheck · L3 · pass · 14.1s

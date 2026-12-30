@@ -1,0 +1,37 @@
+
+> buildcore-portfolio-demo@0.1.0 build /home/cmark/projects/piolo-portfolio/.dev/verify-b7b4769
+> tsc --noEmit && vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 56 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                              1.04 kB │ gzip:  0.61 kB
+dist/assets/inter-vietnamese-wght-normal-BnELliOh.woff2      9.44 kB
+dist/assets/inter-greek-ext-wght-normal-C3crNfvN.woff2      10.53 kB
+dist/assets/archivo-extra-wght-normal-CocPwZJt.woff2        11.22 kB
+dist/assets/archivo-vietnamese-wght-normal-CAh1r1LY.woff2   13.41 kB
+dist/assets/inter-cyrillic-wght-normal-D0yUc97B.woff2       18.08 kB
+dist/assets/inter-greek-wght-normal-BtSaepdR.woff2          18.30 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BG0jYTdU.woff2   25.00 kB
+dist/assets/archivo-latin-ext-wght-normal-Ctz4VS1N.woff2    30.85 kB
+dist/assets/archivo-latin-wght-normal-D7X7RNDt.woff2        38.64 kB
+dist/assets/inter-latin-wght-normal-CYcOjjCb.woff2          49.08 kB
+dist/assets/inter-latin-ext-wght-normal-DZcvxkTI.woff2      81.76 kB
+dist/assets/inter-extra-wght-normal-DV7v7bcN.woff2         105.64 kB
+dist/assets/interior-fireplace-Dsw2FgvC.jpg                140.63 kB
+dist/assets/concrete-pillars-CQvOwqdZ.jpg                  154.65 kB
+dist/assets/facade-copenhagen-BjSQ8vlI.jpg                 170.21 kB
+dist/assets/exterior-geometric-CbqjS_DQ.jpg                171.26 kB
+dist/assets/interior-living-room-BIrbsXhO.jpg              177.51 kB
+dist/assets/exterior-concrete-house-DqeshXNq.jpg           188.24 kB
+dist/assets/doors-concrete-Dbz2SsXd.jpg                    269.70 kB
+dist/assets/plaza-shadows-DxmCCgwc.jpg                     290.38 kB
+dist/assets/exterior-bmw-museum-FDabsgMo.jpg               364.29 kB
+dist/assets/courtyard-water-feature-D6DSD03j.jpg           438.24 kB
+dist/assets/index-CoW7uYbX.css                              44.03 kB │ gzip:  9.10 kB
+dist/assets/index-XYj80w_7.js                              322.50 kB │ gzip: 99.06 kB
+
+✓ built in 1.62s
+[test-run] buildcore-clean-build · L3 · pass · 16.6s

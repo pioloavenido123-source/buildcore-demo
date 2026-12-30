@@ -1,0 +1,2 @@
+PASS desktop 1440x900: About; empty/required/format/valid/reset/clear; keyboard focus; no overflow; 0 submit requests; unchanged cookies/localStorage/IndexedDB/sessionStorage; 0 browser errors
+PASS mobile 390x844: About; empty/required/format/valid/reset/clear; keyboard focus; no overflow; 0 submit requests; unchanged cookies/localStorage/IndexedDB/sessionStorage; 0 browser errors

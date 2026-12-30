@@ -1,0 +1,6 @@
+
+> buildcore-portfolio-demo@0.1.0 check:adr /home/cmark/projects/piolo-portfolio/.dev/verify-b7b4769
+> node scripts/ci/check-adr-status.mjs --decisions vault/ai/decisions
+
+1 ADRs checked, 0 violations
+[test-run] buildcore-clean-check-adr · L3 · pass · 0.9s
