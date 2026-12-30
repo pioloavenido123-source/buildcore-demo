@@ -21,6 +21,7 @@ export function Header() {
     <header className="bg-carbon">
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-x-6 gap-y-2 px-4 py-3 sm:flex-row sm:items-center">
         <Link
+          data-testid="nav-home"
           to="/"
           aria-label="Buildcore — home"
           className="flex min-h-11 items-center text-lg font-bold uppercase tracking-[0.2em] text-concrete"
@@ -32,6 +33,7 @@ export function Header() {
             {NAV_ITEMS.map((item) => (
               <li key={item.to}>
                 <NavLink
+                  data-testid={`nav-${item.to.slice(1)}`}
                   to={item.to}
                   className={({ isActive }) => (isActive ? ACTIVE : IDLE)}
                 >

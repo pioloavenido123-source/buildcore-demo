@@ -81,7 +81,7 @@ export function ContactPage() {
               Your fictional brief passed validation in this page only. The fields have been cleared.
               Nothing was stored, no enquiry was created, and no reply will follow.
             </p>
-            <button type="button" onClick={reset} className="min-h-12 bg-carbon px-5 py-3 text-sm font-semibold text-concrete hover:bg-carbon-soft">
+            <button data-testid="contact-try-again" type="button" onClick={reset} className="min-h-12 bg-carbon px-5 py-3 text-sm font-semibold text-concrete hover:bg-carbon-soft">
               Try another fictional brief
             </button>
           </div>
@@ -100,14 +100,14 @@ export function ContactPage() {
             <div className="mt-8 space-y-6">
               <div>
                 <label htmlFor="enquiry-name" className="font-semibold">Invented name</label>
-                <input id="enquiry-name" name="name" required maxLength={80} value={values.name}
+                <input data-testid="contact-name" id="enquiry-name" name="name" required maxLength={80} value={values.name}
                   onChange={(event) => update('name', event.target.value)} placeholder="Alex Example"
                   aria-invalid={!!errors.name} aria-describedby={errors.name ? 'name-error' : undefined} className={FIELD_CLASS} />
                 {errors.name && <p id="name-error" className="mt-2 text-sm font-semibold">{errors.name}</p>}
               </div>
               <div>
                 <label htmlFor="enquiry-email" className="font-semibold">Fictional email</label>
-                <input id="enquiry-email" name="email" type="email" required maxLength={120} value={values.email}
+                <input data-testid="contact-email" id="enquiry-email" name="email" type="email" required maxLength={120} value={values.email}
                   onChange={(event) => update('email', event.target.value)} placeholder="alex@example.com"
                   aria-invalid={!!errors.email} aria-describedby={errors.email ? 'email-hint email-error' : 'email-hint'} className={FIELD_CLASS} />
                 <p id="email-hint" className="mt-2 text-sm text-carbon/75">Use an example.com address. No email will be sent.</p>
@@ -115,7 +115,7 @@ export function ContactPage() {
               </div>
               <div>
                 <label htmlFor="enquiry-project" className="font-semibold">Sample project type</label>
-                <select id="enquiry-project" name="project" required value={values.project}
+                <select data-testid="contact-project-type" id="enquiry-project" name="project" required value={values.project}
                   onChange={(event) => update('project', event.target.value)}
                   aria-invalid={!!errors.project} aria-describedby={errors.project ? 'project-error' : undefined} className={FIELD_CLASS}>
                   <option value="">Select a project type</option>
@@ -127,7 +127,7 @@ export function ContactPage() {
               </div>
               <div>
                 <label htmlFor="enquiry-brief" className="font-semibold">Fictional project brief</label>
-                <textarea id="enquiry-brief" name="brief" required minLength={20} maxLength={1200} rows={4} value={values.brief}
+                <textarea data-testid="contact-brief" id="enquiry-brief" name="brief" required minLength={20} maxLength={1200} rows={4} value={values.brief}
                   onChange={(event) => update('brief', event.target.value)}
                   placeholder="Imagine a shaded courtyard home with warm timber finishes…"
                   aria-invalid={!!errors.brief} aria-describedby={errors.brief ? 'brief-hint brief-error' : 'brief-hint'}
@@ -137,7 +137,7 @@ export function ContactPage() {
               </div>
               <div className="flex flex-wrap items-center gap-4">
                 <Button type="submit" variant="onLight">Preview demo acknowledgement</Button>
-                <button type="button" onClick={reset} className="min-h-12 px-2 py-3 text-sm font-semibold underline underline-offset-4 focus-visible:outline-carbon">
+                <button data-testid="contact-clear" type="button" onClick={reset} className="min-h-12 px-2 py-3 text-sm font-semibold underline underline-offset-4 focus-visible:outline-carbon">
                   Clear form
                 </button>
               </div>

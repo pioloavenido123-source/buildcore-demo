@@ -49,6 +49,7 @@ export function ProjectsPage() {
             <div className="flex flex-wrap gap-2">
               {(['All', ...PROJECT_CATEGORIES] as const).map((option) => (
                 <button
+                  data-testid={`project-filter-${option.toLowerCase().replaceAll(' ', '-')}`}
                   key={option}
                   type="button"
                   aria-pressed={category === option}
@@ -69,6 +70,7 @@ export function ProjectsPage() {
               Search sample projects
             </label>
             <input
+              data-testid="project-search"
               id="project-search"
               type="search"
               value={search}
@@ -99,7 +101,7 @@ export function ProjectsPage() {
             <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-ink-muted">
               Try a different name or project type, or clear your filters to see the full collection.
             </p>
-            <button type="button" onClick={resetFilters} className="mt-6 min-h-11 bg-orange px-5 py-3 text-sm font-semibold text-carbon hover:bg-concrete">
+            <button data-testid="project-clear-filters" type="button" onClick={resetFilters} className="mt-6 min-h-11 bg-orange px-5 py-3 text-sm font-semibold text-carbon hover:bg-concrete">
               Clear filters
             </button>
           </div>

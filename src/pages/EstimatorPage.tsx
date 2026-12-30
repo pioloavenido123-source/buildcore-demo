@@ -108,7 +108,7 @@ export function EstimatorPage() {
             }}>
               <div>
                 <label htmlFor="project-type" className="text-sm font-semibold">Project type</label>
-                <select id="project-type" className={controlClass} value={projectType} onChange={event => {
+                <select data-testid="estimator-project-type" id="project-type" className={controlClass} value={projectType} onChange={event => {
                   setProjectType(event.target.value); invalidate()
                 }}>
                   {Object.keys(projectRates).map(type => <option key={type} value={type}>{label(type)}</option>)}
@@ -116,7 +116,7 @@ export function EstimatorPage() {
               </div>
               <div>
                 <label htmlFor="area" className="text-sm font-semibold">Floor area <span className="font-normal text-carbon/60">(square feet)</span></label>
-                <input id="area" ref={areaRef} className={controlClass} type="number" inputMode="decimal"
+                <input data-testid="estimator-area" id="area" ref={areaRef} className={controlClass} type="number" inputMode="decimal"
                   min="100" max="10000" step="any" required value={area}
                   aria-invalid={!!error} aria-describedby={`area-help${error ? ' area-error' : ''}`}
                   onChange={event => { setArea(event.target.value); invalidate() }} />
@@ -125,7 +125,7 @@ export function EstimatorPage() {
               </div>
               <div>
                 <label htmlFor="finish-tier" className="text-sm font-semibold">Finish tier</label>
-                <select id="finish-tier" className={controlClass} value={finishTier} onChange={event => {
+                <select data-testid="estimator-finish-tier" id="finish-tier" className={controlClass} value={finishTier} onChange={event => {
                   setFinishTier(event.target.value); invalidate()
                 }}>
                   {Object.entries(finishMultipliers).map(([tier, multiplier]) => (
@@ -134,10 +134,10 @@ export function EstimatorPage() {
                 </select>
               </div>
               <div className="flex flex-wrap items-center gap-3 pt-2">
-                <button type="submit" className="min-h-12 bg-orange px-6 py-3 text-sm font-bold text-carbon transition-colors hover:bg-carbon hover:text-concrete">
+                <button data-testid="estimator-calculate" type="submit" className="min-h-12 bg-orange px-6 py-3 text-sm font-bold text-carbon transition-colors hover:bg-carbon hover:text-concrete">
                   Calculate illustrative range <span aria-hidden="true" className="ml-2">↗</span>
                 </button>
-                <button type="button" onClick={reset} className="min-h-12 px-4 py-3 text-sm font-semibold underline underline-offset-4">Reset</button>
+                <button data-testid="estimator-reset" type="button" onClick={reset} className="min-h-12 px-4 py-3 text-sm font-semibold underline underline-offset-4">Reset</button>
               </div>
               <p className="text-xs leading-relaxed text-carbon/70">Illustrative only — not a quote. No location adjustment is applied.</p>
             </form>

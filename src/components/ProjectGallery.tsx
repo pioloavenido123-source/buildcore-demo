@@ -29,6 +29,7 @@ export function ProjectGallery({ images, title }: { images: ProjectImage[]; titl
       <div aria-label={`${title} reference images`} role="group" className="mt-6 grid grid-cols-3 gap-3 sm:gap-4">
         {images.map((item, index) => (
           <button
+            data-testid={`gallery-image-${index + 1}`}
             key={item.src}
             type="button"
             aria-label={`View reference image ${index + 1}: ${item.caption}`}
