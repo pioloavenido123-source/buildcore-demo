@@ -42,6 +42,7 @@ function classesFor(variant: Variant, size: Size, extra: string | undefined): st
 }
 
 export interface ButtonProps {
+  'data-testid'?: string
   variant?: Variant
   size?: Size
   className?: string
@@ -69,7 +70,7 @@ export function Button(props: ButtonProps) {
       className: cls,
       children: props.children,
     }
-    return <Link {...linkProps}>{props.children}</Link>
+    return <Link {...linkProps} data-testid={props['data-testid']}>{props.children}</Link>
   }
 
   // External anchor — typed subset.
@@ -81,7 +82,7 @@ export function Button(props: ButtonProps) {
       className: cls,
       children: props.children,
     }
-    return <a {...anchorProps}>{props.children}</a>
+    return <a {...anchorProps} data-testid={props['data-testid']}>{props.children}</a>
   }
 
   // Plain <button>.
@@ -92,5 +93,5 @@ export function Button(props: ButtonProps) {
     className: cls,
     children: props.children,
   }
-  return <button {...buttonProps}>{props.children}</button>
+  return <button {...buttonProps} data-testid={props['data-testid']}>{props.children}</button>
 }

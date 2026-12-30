@@ -136,7 +136,7 @@ export function ContactPage() {
                 {errors.brief && <p id="brief-error" className="mt-2 text-sm font-semibold">{errors.brief}</p>}
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <Button type="submit" variant="onLight">Preview demo acknowledgement</Button>
+                <Button data-testid="contact-submit" type="submit" variant="onLight">Preview demo acknowledgement</Button>
                 <button data-testid="contact-clear" type="button" onClick={reset} className="min-h-12 px-2 py-3 text-sm font-semibold underline underline-offset-4 focus-visible:outline-carbon">
                   Clear form
                 </button>
