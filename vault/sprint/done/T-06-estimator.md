@@ -2,7 +2,7 @@
 id: T-06
 title: Illustrative construction estimator
 stage: 4
-status: review
+status: done
 review_status: approved_with_notes
 ---
 # T-06 — Illustrative estimator

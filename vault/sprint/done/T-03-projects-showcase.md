@@ -2,7 +2,7 @@
 id: T-03
 title: Projects showcase grid — interactive, Sample Project labeled
 stage: 3
-status: ready-for-review
+status: done
 review_status: approved_with_notes
 ---
 # T-03 — Projects showcase

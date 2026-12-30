@@ -2,7 +2,7 @@
 id: T-04
 title: Sample project detail pages
 stage: 3
-status: ready-for-review
+status: done
 review_status: approved_with_notes
 ---
 # T-04 — Project detail pages

@@ -2,7 +2,7 @@
 id: T-09
 title: Content completion pass — finished demo content everywhere
 stage: 5
-status: backlog
+status: done
 review_status: approved_with_notes
 ---
 # T-09 — Content completion

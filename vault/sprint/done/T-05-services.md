@@ -2,7 +2,7 @@
 id: T-05
 title: Services page
 stage: 4
-status: implemented
+status: done
 review_status: approved_with_notes
 ---
 # T-05 — Services page

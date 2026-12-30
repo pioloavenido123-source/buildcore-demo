@@ -2,7 +2,7 @@
 id: T-01
 title: Licensed architectural imagery + attribution registry
 stage: 2
-status: backlog
+status: done
 review_status: approved_with_notes
 ---
 # T-01 — Licensed architectural imagery + attribution registry

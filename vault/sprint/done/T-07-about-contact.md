@@ -2,7 +2,7 @@
 id: T-07
 title: About + Contact (non-sending form)
 stage: 5
-status: review
+status: done
 review_status: approved_with_notes
 ---
 # T-07 — About + Contact

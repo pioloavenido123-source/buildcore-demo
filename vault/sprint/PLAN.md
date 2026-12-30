@@ -24,11 +24,11 @@ No push or deployment is claimed. The user separately authorized
 the coordinator to publish source to `pioloavenido123-source/buildcore-demo`;
 this does not authorize hosting or infrastructure changes.
 
-**Metadata handoff:** this tech-lead role may change only `difficulty`, `enriched`
-and `review_status` frontmatter fields. Moved task records therefore preserve their
-historical `status` values; their `review_status: approved_with_notes` and delivery
-sections record the current evidence. Coordinator must set those eight `status`
-fields to `done` under its own authority. No acceptance criteria were rewritten.
+**Metadata accepted:** coordinator independently inspected the reconciliation diff
+and set the eight delivered task status fields to `done`. Original acceptance
+criteria remain preserved, including the explicitly unmet optional full-site
+fluid-typography follow-up in T-08. Responsive behavior and the requested visitor
+journeys pass; this record does not claim every deferred polish item is finished.
 
 ## Wave order & dependencies
 

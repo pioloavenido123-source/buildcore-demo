@@ -2,7 +2,7 @@
 id: T-02
 title: Home page — hero, brand typography, composition
 stage: 2
-status: backlog
+status: done
 review_status: approved_with_notes
 ---
 # T-02 — Home page
